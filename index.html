@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Interaktif Pecahan Kelas 4 SD (30 Soal)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#4F46E5',
+                            purple: '#8B5CF6',
+                            emerald: '#10B981',
+                            rose: '#F43F5E',
+                            amber: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        heading: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #F8FAFC;
+        }
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom Fraction Styling */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0 4px;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+        .frac .num {
+            border-bottom: 2px solid currentColor;
+            padding-bottom: 2px;
+            white-space: nowrap;
+        }
+        .frac .den {
+            padding-top: 2px;
+            white-space: nowrap;
+        }
+        /* Grid palette scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 10px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-12 flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-white text-indigo-600 px-3 py-1.5 rounded-2xl text-xl font-black shadow-inner flex items-center gap-1">
+                    🎯 <span>30 Soal</span>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold leading-tight">Kuis Matematika Pecahan</h1>
+                    <p class="text-xs text-indigo-100 hidden sm:block">Penjumlahan & Pengurangan • Kelas 4 SD</p>
+                </div>
+            </div>
+
+            <!-- Stats Header -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-2xl text-xs md:text-sm font-bold flex items-center gap-2">
+                    <span class="text-yellow-300"><i class="fas fa-star"></i> Skor:</span>
+                    <span id="header-score" class="text-white text-base">0</span>
+                </div>
+                <button onclick="confirmReset()" class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow">
+                    <i class="fas fa-redo"></i> <span class="hidden sm:inline">Ulangi Kuis</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 mt-6 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Column: Question Area & Navigation (8 Cols on Desktop) -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- Progress Bar Card -->
+            <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 flex flex-col gap-3">
+                <div class="flex justify-between items-center text-sm font-bold text-slate-600">
+                    <span id="progress-text">Kemajuan Kuis: 0 / 30 Dijawab</span>
+                    <span id="progress-percentage" class="text-indigo-600">0%</span>
+                </div>
+                <div class="w-full bg-slate-100 h-3.5 rounded-full overflow-hidden p-0.5 border border-slate-200">
+                    <div id="progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-300 w-0"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-slate-100 flex flex-col flex-1 relative" id="question-card">
+                
+                <!-- Question Header -->
+                <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-indigo-100 text-indigo-700 font-extrabold text-sm px-3.5 py-1.5 rounded-2xl" id="question-number-badge">
+                            Soal No. 1
+                        </span>
+                        <span class="text-xs text-slate-400 font-semibold" id="category-badge">Penyebut Sama</span>
+                    </div>
+                    <div id="status-indicator" class="text-xs font-bold px-3 py-1 rounded-full hidden"></div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="text-lg md:text-xl font-bold text-slate-800 mb-6 leading-relaxed" id="question-text">
+                    <!-- Question text injected here -->
+                </div>
+
+                <!-- Options Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="options-container">
+                    <!-- Option buttons injected here -->
+                </div>
+
+                <!-- Immediate Feedback & Pembahasan Box -->
+                <div id="feedback-box" class="hidden rounded-2xl p-5 mb-6 border transition-all">
+                    <!-- Feedback content injected here -->
+                </div>
+
+                <!-- Bottom Navigation Buttons -->
+                <div class="mt-auto pt-4 border-t border-slate-100 flex justify-between items-center gap-3">
+                    <button id="btn-prev" onclick="navigateQuestion(-1)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl transition text-sm flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                        <i class="fas fa-arrow-left"></i> Sebelum
+                    </button>
+                    
+                    <span class="text-xs text-slate-400 font-semibold" id="bottom-counter">1 dari 30</span>
+
+                    <button id="btn-next" onclick="navigateQuestion(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-2xl transition text-sm flex items-center gap-2 shadow-md shadow-indigo-100 disabled:opacity-40 disabled:cursor-not-allowed">
+                        Berikut <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Right Column: Question Palette Navigation Grid (4 Cols on Desktop) -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+
+            <!-- Navigation Grid Card -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+                <div class="flex justify-between items-center">
+                    <h2 class="font-bold text-slate-800 text-lg flex items-center gap-2">
+                        <i class="fas fa-th text-indigo-500"></i> Navigasi Soal
+                    </h2>
+                    <span class="text-xs text-slate-400">Klik nomor untuk pindah</span>
+                </div>
+
+                <!-- Legend -->
+                <div class="grid grid-cols-3 gap-2 text-xs font-semibold pt-1 border-t border-slate-100">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span class="text-slate-600">Benar</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                        <span class="text-slate-600">Salah</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+                        <span class="text-slate-600">Belum</span>
+                    </div>
+                </div>
+
+                <!-- Palette Grid (1-30) -->
+                <div class="grid grid-cols-5 gap-2 max-h-[360px] overflow-y-auto custom-scroll p-1" id="palette-grid">
+                    <!-- 30 Palette buttons injected here -->
+                </div>
+
+                <!-- Quick Summary Stats -->
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 grid grid-cols-2 gap-3 text-center">
+                    <div class="bg-white p-2.5 rounded-xl border border-emerald-100">
+                        <div class="text-emerald-600 font-extrabold text-lg" id="stat-correct">0</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Jawaban Benar</div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-rose-100">
+                        <div class="text-rose-600 font-extrabold text-lg" id="stat-wrong">0</div>
+                        <div class="text-[11px] text-slate-500 font-semibold">Jawaban Salah</div>
+                    </div>
+                </div>
+
+                <!-- Finish Quiz Button -->
+                <button onclick="showFinalResult()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                    <i class="fas fa-flag-checkered"></i> Selesai & Lihat Hasil
+                </button>
+            </div>
+
+            <!-- Auto-save notification -->
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-3.5 flex items-center gap-3 text-xs text-indigo-900 font-semibold">
+                <i class="fas fa-shield-alt text-indigo-500 text-base"></i>
+                <span>Progress tersimpan otomatis di perangkatmu. Bebas jaringan terputus!</span>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-100 text-center space-y-4">
+            <div class="w-14 h-14 bg-rose-100 text-rose-500 rounded-full flex items-center justify-center text-2xl mx-auto font-bold">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 class="font-bold text-xl text-slate-800">Ulangi Seluruh Kuis?</h3>
+            <p class="text-sm text-slate-600">Semua jawaban dan skor yang tersimpan akan dihapus dan dimulai dari awal.</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-sm transition">Batal</button>
+                <button onclick="executeReset()" class="flex-1 bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 rounded-xl text-sm transition shadow-md">Ya, Ulangi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Result Modal -->
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-slate-100 text-center space-y-6 my-8">
+            <div class="w-20 h-20 bg-gradient-to-tr from-amber-400 to-yellow-300 text-white rounded-full flex items-center justify-center text-4xl mx-auto shadow-lg shadow-amber-200">
+                🏆
+            </div>
+            <div>
+                <h3 class="font-bold text-2xl text-slate-800">Hasil Kuis Pecahan</h3>
+                <p class="text-xs text-slate-500 mt-1" id="result-subtext">Hebat! Kamu telah menyelesaikan kuis.</p>
+            </div>
+
+            <!-- Score Display -->
+            <div class="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-3">
+                <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">Nilai Akhir Kamu</div>
+                <div class="text-5xl font-black text-indigo-600" id="final-score-val">0</div>
+                <div class="text-xs font-semibold text-slate-600" id="final-accuracy-text">0 dari 30 Soal Dijawab Benar</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-sm font-bold">
+                <div class="bg-emerald-50 text-emerald-800 p-3 rounded-xl border border-emerald-100">
+                    <span class="block text-2xl font-black" id="final-correct-count">0</span>
+                    <span class="text-xs">Benar</span>
+                </div>
+                <div class="bg-rose-50 text-rose-800 p-3 rounded-xl border border-rose-100">
+                    <span class="block text-2xl font-black" id="final-wrong-count">0</span>
+                    <span class="text-xs">Salah</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResultModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl text-sm transition">Tinjau Jawaban</button>
+                <button onclick="executeReset()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-sm transition shadow-md">Main Lagi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Sound generator using Web Audio API
+        function playAudioFeedback(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2); // G5
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, ctx.currentTime); // A3
+                    osc.frequency.setValueAtTime(180, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.3);
+                }
+            } catch (e) {
+                // Audio fallback silence
+            }
+        }
+
+        // Helper to generate visual vertical fractions in HTML
+        function formatFrac(num, den) {
+            return `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+        }
+
+        // 30 Complete Fraction Questions for Grade 4 SD
+        const quizData = [
+            // Penjumlahan Penyebut Sama (1-5)
+            {
+                id: 1,
+                category: "Penjumlahan Penyebut Sama",
+                question: `Berapakah hasil penjumlahan pecahan ${formatFrac(2, 7)} + ${formatFrac(3, 7)}?`,
+                options: [
+                    formatFrac(5, 14),
+                    formatFrac(5, 7),
+                    formatFrac(6, 7),
+                    formatFrac(1, 7)
+                ],
+                correct: 1,
+                explanation: `Karena penyebutnya sudah sama (7), kita cukup menjumlahkan pembilangnya saja: 2 + 3 = 5. Penyebut tetap 7. Jadi hasilnya adalah ${formatFrac(5, 7)}.`
+            },
+            {
+                id: 2,
+                category: "Penjumlahan Penyebut Sama",
+                question: `Berapakah hasil dari ${formatFrac(1, 5)} + ${formatFrac(3, 5)}?`,
+                options: [
+                    formatFrac(4, 5),
+                    formatFrac(4, 10),
+                    formatFrac(3, 5),
+                    formatFrac(2, 5)
+                ],
+                correct: 0,
+                explanation: `Jumlahkan pembilangnya: 1 + 3 = 4. Penyebutnya tetap 5. Hasil akhirnya adalah ${formatFrac(4, 5)}.`
+            },
+            {
+                id: 3,
+                category: "Penjumlahan Penyebut Sama",
+                question: `Hasil penjumlahan ${formatFrac(4, 9)} + ${formatFrac(2, 9)} dalam bentuk paling sederhana adalah...`,
+                options: [
+                    formatFrac(6, 18),
+                    formatFrac(6, 9),
+                    formatFrac(2, 3),
+                    formatFrac(8, 9)
+                ],
+                correct: 2,
+                explanation: `Penjumlahan: ${formatFrac(4, 9)} + ${formatFrac(2, 9)} = ${formatFrac(6, 9)}. Jika disederhanakan dengan membagi pembilang dan penyebut dengan 3, diperoleh ${formatFrac(2, 3)}.`
+            },
+            {
+                id: 4,
+                category: "Penjumlahan Penyebut Sama",
+                question: `Hitunglah hasil dari ${formatFrac(5, 12)} + ${formatFrac(4, 12)}!`,
+                options: [
+                    formatFrac(9, 24),
+                    formatFrac(1, 12),
+                    formatFrac(3, 4),
+                    formatFrac(9, 12)
+                ],
+                correct: 3,
+                explanation: `Jumlahkan pembilang: 5 + 4 = 9. Penyebut tetap 12. Jadi hasilnya ${formatFrac(9, 12)} (senilai dengan ${formatFrac(3, 4)}).`
+            },
+            {
+                id: 5,
+                category: "Penjumlahan Penyebut Sama",
+                question: `Berapakah hasil dari ${formatFrac(3, 8)} + ${formatFrac(4, 8)}?`,
+                options: [
+                    formatFrac(7, 8),
+                    formatFrac(7, 16),
+                    formatFrac(1, 8),
+                    formatFrac(12, 8)
+                ],
+                correct: 0,
+                explanation: `Karena penyebut sama-sama 8, tinggal dijumlahkan pembilangnya: 3 + 4 = 7. Hasilnya ${formatFrac(7, 8)}.`
+            },
+
+            // Pengurangan Penyebut Sama (6-10)
+            {
+                id: 6,
+                category: "Pengurangan Penyebut Sama",
+                question: `Berapakah hasil dari ${formatFrac(7, 10)} - ${formatFrac(3, 10)} dalam bentuk paling sederhana?`,
+                options: [
+                    formatFrac(4, 10),
+                    formatFrac(2, 5),
+                    formatFrac(4, 0),
+                    formatFrac(10, 10)
+                ],
+                correct: 1,
+                explanation: `Pengurangan: 7 - 3 = 4, jadi ${formatFrac(4, 10)}. Sederhanakan dengan membagi 2 di atas dan bawah: ${formatFrac(2, 5)}.`
+            },
+            {
+                id: 7,
+                category: "Pengurangan Penyebut Sama",
+                question: `Hasil dari ${formatFrac(8, 9)} - ${formatFrac(5, 9)} adalah...`,
+                options: [
+                    formatFrac(3, 9),
+                    formatFrac(13, 9),
+                    formatFrac(3, 0),
+                    formatFrac(1, 3)
+                ],
+                correct: 0,
+                explanation: `Kurangkan pembilang: 8 - 5 = 3. Penyebut tetap 9. Hasilnya adalah ${formatFrac(3, 9)} (senilai dengan ${formatFrac(1, 3)}).`
+            },
+            {
+                id: 8,
+                category: "Pengurangan Penyebut Sama",
+                question: `Berapakah hasil dari ${formatFrac(11, 15)} - ${formatFrac(4, 15)}?`,
+                options: [
+                    formatFrac(7, 15),
+                    formatFrac(7, 0),
+                    formatFrac(15, 15),
+                    formatFrac(8, 15)
+                ],
+                correct: 0,
+                explanation: `Kurangkan pembilangnya saja: 11 - 4 = 7. Penyebut tetap 15. Hasilnya ${formatFrac(7, 15)}.`
+            },
+            {
+                id: 9,
+                category: "Pengurangan Penyebut Sama",
+                question: `Hasil pengurangan ${formatFrac(9, 12)} - ${formatFrac(5, 12)} adalah...`,
+                options: [
+                    formatFrac(4, 24),
+                    formatFrac(4, 12),
+                    formatFrac(14, 12),
+                    formatFrac(1, 2)
+                ],
+                correct: 1,
+                explanation: `Pengurangan pembilang: 9 - 5 = 4. Penyebut tetap 12. Jadi hasilnya ${formatFrac(4, 12)}.`
+            },
+            {
+                id: 10,
+                category: "Pengurangan Penyebut Sama",
+                question: `Berapakah hasil dari ${formatFrac(5, 6)} - ${formatFrac(2, 6)}?`,
+                options: [
+                    formatFrac(3, 6),
+                    formatFrac(3, 12),
+                    formatFrac(7, 6),
+                    formatFrac(1, 6)
+                ],
+                correct: 0,
+                explanation: `Kurangkan pembilang: 5 - 2 = 3. Penyebut tetap 6. Hasilnya ${formatFrac(3, 6)}.`
+            },
+
+            // Penjumlahan Penyebut Berbeda (11-15)
+            {
+                id: 11,
+                category: "Penjumlahan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(1, 3)} + ${formatFrac(1, 4)}?`,
+                options: [
+                    formatFrac(2, 7),
+                    formatFrac(7, 12),
+                    formatFrac(2, 12),
+                    formatFrac(1, 12)
+                ],
+                correct: 1,
+                explanation: `Gunakan Jurus Kupu-Kupu 🦋:<br>• Antena Kiri: 1 × 4 = 4<br>• Antena Kanan: 1 × 3 = 3<br>• Penyebut Baru: 3 × 4 = 12<br>Hasil = (4 + 3) / 12 = ${formatFrac(7, 12)}.`
+            },
+            {
+                id: 12,
+                category: "Penjumlahan Penyebut Beda",
+                question: `Hasil penjumlahan pecahan ${formatFrac(2, 5)} + ${formatFrac(1, 2)} adalah...`,
+                options: [
+                    formatFrac(3, 7),
+                    formatFrac(9, 10),
+                    formatFrac(3, 10),
+                    formatFrac(4, 10)
+                ],
+                correct: 1,
+                explanation: `Samakan penyebut ke KPK 10:<br>${formatFrac(2, 5)} = ${formatFrac(4, 10)} dan ${formatFrac(1, 2)} = ${formatFrac(5, 10)}.<br>Dijumlahkan: 4 + 5 = 9. Hasil = ${formatFrac(9, 10)}.`
+            },
+            {
+                id: 13,
+                category: "Penjumlahan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(1, 4)} + ${formatFrac(2, 3)}?`,
+                options: [
+                    formatFrac(3, 7),
+                    formatFrac(11, 12),
+                    formatFrac(8, 12),
+                    formatFrac(5, 12)
+                ],
+                correct: 1,
+                explanation: `Jurus Kupu-Kupu 🦋:<br>• Antena Kiri: 1 × 3 = 3<br>• Antena Kanan: 2 × 4 = 8<br>• Penyebut: 4 × 3 = 12<br>Hasil = (3 + 8) / 12 = ${formatFrac(11, 12)}.`
+            },
+            {
+                id: 14,
+                category: "Penjumlahan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(3, 8)} + ${formatFrac(1, 4)}?`,
+                options: [
+                    formatFrac(4, 12),
+                    formatFrac(5, 8),
+                    formatFrac(4, 8),
+                    formatFrac(5, 16)
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(1, 4)} ke penyebut 8 dengan mengalikan 2 ➔ ${formatFrac(2, 8)}.<br>Maka ${formatFrac(3, 8)} + ${formatFrac(2, 8)} = ${formatFrac(5, 8)}.`
+            },
+            {
+                id: 15,
+                category: "Penjumlahan Penyebut Beda",
+                question: `Hasil dari ${formatFrac(2, 3)} + ${formatFrac(1, 6)} adalah...`,
+                options: [
+                    formatFrac(3, 9),
+                    formatFrac(5, 6),
+                    formatFrac(4, 6),
+                    formatFrac(3, 6)
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(2, 3)} ke penyebut 6 ➔ ${formatFrac(4, 6)}.<br>Jumlahkan: ${formatFrac(4, 6)} + ${formatFrac(1, 6)} = ${formatFrac(5, 6)}.`
+            },
+
+            // Pengurangan Penyebut Berbeda (16-20)
+            {
+                id: 16,
+                category: "Pengurangan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(3, 4)} - ${formatFrac(1, 3)}?`,
+                options: [
+                    formatFrac(2, 1),
+                    formatFrac(5, 12),
+                    formatFrac(2, 12),
+                    formatFrac(4, 12)
+                ],
+                correct: 1,
+                explanation: `Jurus Kupu-Kupu 🦋:<br>• Antena Kiri: 3 × 3 = 9<br>• Antena Kanan: 1 × 4 = 4<br>• Penyebut: 4 × 3 = 12<br>Hasil = (9 - 4) / 12 = ${formatFrac(5, 12)}.`
+            },
+            {
+                id: 17,
+                category: "Pengurangan Penyebut Beda",
+                question: `Hasil pengurangan pecahan ${formatFrac(4, 5)} - ${formatFrac(1, 2)} adalah...`,
+                options: [
+                    formatFrac(3, 3),
+                    formatFrac(3, 10),
+                    formatFrac(2, 10),
+                    formatFrac(7, 10)
+                ],
+                correct: 1,
+                explanation: `Samakan penyebut ke 10:<br>${formatFrac(4, 5)} = ${formatFrac(8, 10)} dan ${formatFrac(1, 2)} = ${formatFrac(5, 10)}.<br>Pengurangan: 8 - 5 = 3. Hasil = ${formatFrac(3, 10)}.`
+            },
+            {
+                id: 18,
+                category: "Pengurangan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(5, 6)} - ${formatFrac(1, 4)}?`,
+                options: [
+                    formatFrac(4, 2),
+                    formatFrac(7, 12),
+                    formatFrac(14, 24),
+                    formatFrac(4, 12)
+                ],
+                correct: 1,
+                explanation: `Samakan penyebut ke KPK 12:<br>${formatFrac(5, 6)} = ${formatFrac(10, 12)} dan ${formatFrac(1, 4)} = ${formatFrac(3, 12)}.<br>Pengurangan: 10 - 3 = 7. Hasil = ${formatFrac(7, 12)}.`
+            },
+            {
+                id: 19,
+                category: "Pengurangan Penyebut Beda",
+                question: `Hasil dari ${formatFrac(7, 8)} - ${formatFrac(1, 2)} adalah...`,
+                options: [
+                    formatFrac(6, 6),
+                    formatFrac(3, 8),
+                    formatFrac(5, 8),
+                    formatFrac(6, 8)
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(1, 2)} ke penyebut 8 ➔ ${formatFrac(4, 8)}.<br>Pengurangan: ${formatFrac(7, 8)} - ${formatFrac(4, 8)} = ${formatFrac(3, 8)}.`
+            },
+            {
+                id: 20,
+                category: "Pengurangan Penyebut Beda",
+                question: `Berapakah hasil dari ${formatFrac(2, 3)} - ${formatFrac(2, 5)}?`,
+                options: [
+                    formatFrac(0, -2),
+                    formatFrac(4, 15),
+                    formatFrac(2, 15),
+                    formatFrac(6, 15)
+                ],
+                correct: 1,
+                explanation: `Jurus Kupu-Kupu 🦋:<br>• Antena Kiri: 2 × 5 = 10<br>• Antena Kanan: 2 × 3 = 6<br>• Penyebut: 3 × 5 = 15<br>Hasil = (10 - 6) / 15 = ${formatFrac(4, 15)}.`
+            },
+
+            // Soal Cerita Penjumlahan (21-25)
+            {
+                id: 21,
+                category: "Soal Cerita Penjumlahan",
+                question: `Ibu membeli ${formatFrac(3, 8)} kg gula, lalu membeli lagi ${formatFrac(4, 8)} kg gula. Berapa total gula Ibu seluruhnya?`,
+                options: [
+                    `${formatFrac(7, 8)} kg`,
+                    `${formatFrac(7, 16)} kg`,
+                    `${formatFrac(1, 8)} kg`,
+                    `${formatFrac(12, 8)} kg`
+                ],
+                correct: 0,
+                explanation: `Total gula = ${formatFrac(3, 8)} + ${formatFrac(4, 8)} = ${formatFrac(7, 8)} kg.`
+            },
+            {
+                id: 22,
+                category: "Soal Cerita Penjumlahan",
+                question: `Ani memakan ${formatFrac(1, 4)} bagian kue, dan Budi memakan ${formatFrac(2, 4)} bagian kue yang sama. Berapa total bagian kue yang sudah dimakan?`,
+                options: [
+                    `${formatFrac(3, 8)} bagian`,
+                    `${formatFrac(3, 4)} bagian`,
+                    `${formatFrac(1, 4)} bagian`,
+                    `${formatFrac(2, 4)} bagian`
+                ],
+                correct: 1,
+                explanation: `Total kue yang dimakan = ${formatFrac(1, 4)} + ${formatFrac(2, 4)} = ${formatFrac(3, 4)} bagian.`
+            },
+            {
+                id: 23,
+                category: "Soal Cerita Penjumlahan",
+                question: `Paman mengecat ${formatFrac(2, 5)} bagian dinding di pagi hari dan ${formatFrac(1, 3)} bagian di sore hari. Berapa total dinding yang sudah dicat?`,
+                options: [
+                    `${formatFrac(3, 8)} bagian`,
+                    `${formatFrac(11, 15)} bagian`,
+                    `${formatFrac(3, 15)} bagian`,
+                    `${formatFrac(6, 15)} bagian`
+                ],
+                correct: 1,
+                explanation: `Penjumlahan penyebut beda: ${formatFrac(2, 5)} + ${formatFrac(1, 3)}.<br>Kupu-kupu: (2×3 + 1×5) / 15 = (6 + 5) / 15 = ${formatFrac(11, 15)} bagian.`
+            },
+            {
+                id: 24,
+                category: "Soal Cerita Penjumlahan",
+                question: `Santi membawa ${formatFrac(1, 2)} liter air dan Dina membawa ${formatFrac(2, 5)} liter air. Berapa liter total air yang mereka bawa?`,
+                options: [
+                    `${formatFrac(3, 7)} liter`,
+                    `${formatFrac(9, 10)} liter`,
+                    `${formatFrac(3, 10)} liter`,
+                    `${formatFrac(7, 10)} liter`
+                ],
+                correct: 1,
+                explanation: `Samakan penyebut ke 10: ${formatFrac(1, 2)} = ${formatFrac(5, 10)} dan ${formatFrac(2, 5)} = ${formatFrac(4, 10)}.<br>Total = ${formatFrac(5, 10)} + ${formatFrac(4, 10)} = ${formatFrac(9, 10)} liter.`
+            },
+            {
+                id: 25,
+                category: "Soal Cerita Penjumlahan",
+                question: `Dedi mengerjakan ${formatFrac(1, 6)} bagian PR di sekolah dan ${formatFrac(1, 2)} bagian di rumah. Berapa total bagian PR yang selesai?`,
+                options: [
+                    `${formatFrac(2, 8)} bagian`,
+                    `${formatFrac(2, 3)} bagian`,
+                    `${formatFrac(4, 6)} bagian`,
+                    `${formatFrac(1, 3)} bagian`
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(1, 2)} ke penyebut 6 ➔ ${formatFrac(3, 6)}.<br>Total = ${formatFrac(1, 6)} + ${formatFrac(3, 6)} = ${formatFrac(4, 6)} (disederhanakan jadi ${formatFrac(2, 3)} bagian).`
+            },
+
+            // Soal Cerita Pengurangan (26-30)
+            {
+                id: 26,
+                category: "Soal Cerita Pengurangan",
+                question: `Budi membawa ${formatFrac(5, 6)} liter air. Setelah diminum, sisa air tinggal ${formatFrac(2, 6)} liter. Berapa liter air yang diminum Budi?`,
+                options: [
+                    `${formatFrac(3, 6)} liter`,
+                    `${formatFrac(7, 6)} liter`,
+                    `${formatFrac(3, 0)} liter`,
+                    `${formatFrac(1, 6)} liter`
+                ],
+                correct: 0,
+                explanation: `Air yang diminum = ${formatFrac(5, 6)} - ${formatFrac(2, 6)} = ${formatFrac(3, 6)} liter (senilai dengan ${formatFrac(1, 2)} liter).`
+            },
+            {
+                id: 27,
+                category: "Soal Cerita Pengurangan",
+                question: `Siti memiliki ${formatFrac(3, 4)} meter pita. Ia memotong ${formatFrac(1, 3)} meter untuk adiknya. Berapa meter sisa pita Siti?`,
+                options: [
+                    `${formatFrac(2, 1)} meter`,
+                    `${formatFrac(5, 12)} meter`,
+                    `${formatFrac(2, 12)} meter`,
+                    `${formatFrac(4, 12)} meter`
+                ],
+                correct: 1,
+                explanation: `Sisa pita = ${formatFrac(3, 4)} - ${formatFrac(1, 3)}.<br>Jurus Kupu-Kupu: (3×3 - 1×4) / 12 = (9 - 4) / 12 = ${formatFrac(5, 12)} meter.`
+            },
+            {
+                id: 28,
+                category: "Soal Cerita Pengurangan",
+                question: `Sebongkah keju seberat ${formatFrac(7, 10)} kg dipakai untuk bahan kue sebanyak ${formatFrac(2, 5)} kg. Berapa kg sisa keju tersebut?`,
+                options: [
+                    `${formatFrac(5, 5)} kg`,
+                    `${formatFrac(3, 10)} kg`,
+                    `${formatFrac(5, 10)} kg`,
+                    `${formatFrac(1, 10)} kg`
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(2, 5)} ke penyebut 10 ➔ ${formatFrac(4, 10)}.<br>Sisa keju = ${formatFrac(7, 10)} - ${formatFrac(4, 10)} = ${formatFrac(3, 10)} kg.`
+            },
+            {
+                id: 29,
+                category: "Soal Cerita Pengurangan",
+                question: `Pak Edo memanen ${formatFrac(5, 8)} ton padi. Sebanyak ${formatFrac(1, 4)} ton dijual ke pasar. Berapa ton sisa padi Pak Edo?`,
+                options: [
+                    `${formatFrac(4, 4)} ton`,
+                    `${formatFrac(3, 8)} ton`,
+                    `${formatFrac(2, 8)} ton`,
+                    `${formatFrac(1, 8)} ton`
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(1, 4)} ke penyebut 8 ➔ ${formatFrac(2, 8)}.<br>Sisa padi = ${formatFrac(5, 8)} - ${formatFrac(2, 8)} = ${formatFrac(3, 8)} ton.`
+            },
+            {
+                id: 30,
+                category: "Soal Cerita Pengurangan",
+                question: `Sebuah botol berisi ${formatFrac(4, 5)} liter sirup. Terbuang karena tumpah sebanyak ${formatFrac(3, 10)} liter. Berapa liter sirup yang tersisa?`,
+                options: [
+                    `${formatFrac(1, 5)} liter`,
+                    `${formatFrac(5, 10)} liter`,
+                    `${formatFrac(2, 10)} liter`,
+                    `${formatFrac(1, 10)} liter`
+                ],
+                correct: 1,
+                explanation: `Ubah ${formatFrac(4, 5)} ke penyebut 10 ➔ ${formatFrac(8, 10)}.<br>Sisa sirup = ${formatFrac(8, 10)} - ${formatFrac(3, 10)} = ${formatFrac(5, 10)} liter (senilai dengan ${formatFrac(1, 2)} liter).`
+            }
+        ];
+
+        // State Management Key for LocalStorage
+        const STORAGE_KEY = 'pecahan_quiz_sd4_answers_v1';
+
+        let appState = {
+            currentIndex: 0,
+            answers: new Array(30).fill(null) // Stores { selected: number, isCorrect: boolean } or null
+        };
+
+        // Load state from localStorage on init
+        function loadSavedState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && Array.isArray(parsed.answers) && parsed.answers.length === 30) {
+                        appState = parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('Could not load quiz state:', e);
+            }
+        }
+
+        // Save state to localStorage
+        function saveCurrentState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Could not save quiz state:', e);
+            }
+        }
+
+        // Render Question Content
+        function renderQuestion() {
+            const q = quizData[appState.currentIndex];
+            const answerState = appState.answers[appState.currentIndex];
+
+            // Update Headings
+            document.getElementById('question-number-badge').innerText = `Soal No. ${q.id}`;
+            document.getElementById('category-badge').innerText = q.category;
+            document.getElementById('question-text').innerHTML = q.question;
+            document.getElementById('bottom-counter').innerText = `${q.id} dari 30`;
+
+            // Prev / Next button states
+            document.getElementById('btn-prev').disabled = appState.currentIndex === 0;
+            document.getElementById('btn-next').disabled = appState.currentIndex === quizData.length - 1;
+
+            // Render Options
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optHtml, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 font-bold text-slate-700 transition flex items-center justify-between shadow-sm focus:outline-none`;
+
+                let bgClasses = 'bg-white border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/30';
+                let badgeClass = 'bg-slate-100 text-slate-600';
+
+                // Check if answered
+                if (answerState !== null) {
+                    btn.disabled = true;
+                    if (idx === q.correct) {
+                        bgClasses = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                        badgeClass = 'bg-emerald-500 text-white';
+                    } else if (idx === answerState.selected) {
+                        bgClasses = 'bg-rose-50 border-rose-500 text-rose-900';
+                        badgeClass = 'bg-rose-500 text-white';
+                    } else {
+                        bgClasses = 'bg-white border-slate-100 opacity-60';
+                    }
+                }
+
+                btn.className = `w-full text-left p-4 rounded-2xl border-2 font-bold text-slate-700 transition flex items-center justify-between shadow-sm ${bgClasses}`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0 ${badgeClass}">${optionLetters[idx]}</span>
+                        <span class="text-base md:text-lg">${optHtml}</span>
+                    </div>
+                    ${answerState !== null && idx === q.correct ? '<i class="fas fa-check-circle text-emerald-500 text-xl"></i>' : ''}
+                    ${answerState !== null && idx === answerState.selected && !answerState.isCorrect ? '<i class="fas fa-times-circle text-rose-500 text-xl"></i>' : ''}
+                `;
+
+                btn.onclick = () => selectAnswer(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Render Feedback Box if answered
+            const feedbackBox = document.getElementById('feedback-box');
+            if (answerState !== null) {
+                feedbackBox.classList.remove('hidden');
+                if (answerState.isCorrect) {
+                    feedbackBox.className = 'rounded-2xl p-5 mb-6 border bg-emerald-50 border-emerald-200 text-emerald-900 block';
+                    feedbackBox.innerHTML = `
+                        <div class="flex items-center gap-2 font-black text-emerald-700 text-base mb-1">
+                            <i class="fas fa-check-circle text-xl"></i> Jawaban Kamu Benar! 🎉
+                        </div>
+                        <div class="text-sm font-semibold text-emerald-800 leading-relaxed mt-2 pt-2 border-t border-emerald-200/60">
+                            <strong>Pembahasan:</strong><br>${q.explanation}
+                        </div>
+                    `;
+                } else {
+                    feedbackBox.className = 'rounded-2xl p-5 mb-6 border bg-rose-50 border-rose-200 text-rose-900 block';
+                    feedbackBox.innerHTML = `
+                        <div class="flex items-center gap-2 font-black text-rose-700 text-base mb-1">
+                            <i class="fas fa-times-circle text-xl"></i> Jawaban Kurang Tepat! 💪
+                        </div>
+                        <div class="text-sm font-semibold text-rose-800 leading-relaxed mt-2 pt-2 border-t border-rose-200/60">
+                            <strong>Pembahasan:</strong><br>${q.explanation}
+                        </div>
+                    `;
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update Question Status Badge
+            const statusInd = document.getElementById('status-indicator');
+            if (answerState !== null) {
+                statusInd.classList.remove('hidden');
+                if (answerState.isCorrect) {
+                    statusInd.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 block';
+                    statusInd.innerText = '✨ Benar';
+                } else {
+                    statusInd.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800 block';
+                    statusInd.innerText = '❌ Salah';
+                }
+            } else {
+                statusInd.classList.add('hidden');
+            }
+
+            renderPalette();
+            updateStatsAndProgress();
+        }
+
+        // Handle Answer Selection
+        function selectAnswer(selectedIndex) {
+            if (appState.answers[appState.currentIndex] !== null) return; // Prevent double answer
+
+            const q = quizData[appState.currentIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            appState.answers[appState.currentIndex] = {
+                selected: selectedIndex,
+                isCorrect: isCorrect
+            };
+
+            playAudioFeedback(isCorrect ? 'correct' : 'wrong');
+            saveCurrentState();
+            renderQuestion();
+        }
+
+        // Render Palette Grid (1-30)
+        function renderPalette() {
+            const paletteGrid = document.getElementById('palette-grid');
+            paletteGrid.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const ans = appState.answers[idx];
+                const btn = document.createElement('button');
+                
+                let btnClasses = 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-200';
+
+                if (ans !== null) {
+                    if (ans.isCorrect) {
+                        btnClasses = 'bg-emerald-500 text-white border-emerald-600 shadow-sm';
+                    } else {
+                        btnClasses = 'bg-rose-500 text-white border-rose-600 shadow-sm';
+                    }
+                }
+
+                // Current Active Outline
+                if (idx === appState.currentIndex) {
+                    btnClasses += ' ring-4 ring-indigo-400 ring-offset-1 font-black';
+                } else {
+                    btnClasses += ' font-bold';
+                }
+
+                btn.className = `w-10 h-10 rounded-xl border text-sm flex items-center justify-center transition ${btnClasses}`;
+                btn.innerText = idx + 1;
+                btn.onclick = () => jumpToQuestion(idx);
+
+                paletteGrid.appendChild(btn);
+            });
+        }
+
+        // Update Progress Bar & Scores
+        function updateStatsAndProgress() {
+            const answeredCount = appState.answers.filter(a => a !== null).length;
+            const correctCount = appState.answers.filter(a => a && a.isCorrect).length;
+            const wrongCount = appState.answers.filter(a => a && !a.isCorrect).length;
+
+            const percent = Math.round((answeredCount / 30) * 100);
+            const score = Math.round((correctCount / 30) * 100);
+
+            document.getElementById('progress-text').innerText = `Kemajuan Kuis: ${answeredCount} / 30 Dijawab`;
+            document.getElementById('progress-percentage').innerText = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('header-score').innerText = score;
+            document.getElementById('stat-correct').innerText = correctCount;
+            document.getElementById('stat-wrong').innerText = wrongCount;
+        }
+
+        // Navigation controls
+        function navigateQuestion(dir) {
+            const newIndex = appState.currentIndex + dir;
+            if (newIndex >= 0 && newIndex < quizData.length) {
+                appState.currentIndex = newIndex;
+                saveCurrentState();
+                renderQuestion();
+            }
+        }
+
+        function jumpToQuestion(index) {
+            appState.currentIndex = index;
+            saveCurrentState();
+            renderQuestion();
+        }
+
+        // Modal Handlers
+        function confirmReset() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function executeReset() {
+            appState = {
+                currentIndex: 0,
+                answers: new Array(30).fill(null)
+            };
+            localStorage.removeItem(STORAGE_KEY);
+            closeResetModal();
+            closeResultModal();
+            renderQuestion();
+        }
+
+        function showFinalResult() {
+            const correctCount = appState.answers.filter(a => a && a.isCorrect).length;
+            const wrongCount = appState.answers.filter(a => a && !a.isCorrect).length;
+            const score = Math.round((correctCount / 30) * 100);
+
+            document.getElementById('final-score-val').innerText = score;
+            document.getElementById('final-accuracy-text').innerText = `${correctCount} dari 30 Soal Dijawab Benar`;
+            document.getElementById('final-correct-count').innerText = correctCount;
+            document.getElementById('final-wrong-count').innerText = wrongCount;
+
+            const subtext = document.getElementById('result-subtext');
+            if (score >= 80) {
+                subtext.innerText = "🌟 Luar Biasa! Kamu adalah Master Pecahan Sejati!";
+            } else if (score >= 60) {
+                subtext.innerText = "👍 Bagus Sekali! Terus tingkatkan latihanmu ya!";
+            } else {
+                subtext.innerText = "💪 Tetap Semangat! Jangan menyerah dan coba pelajari lagi materinya.";
+            }
+
+            document.getElementById('result-modal').classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+
+        // Initialize App on Page Load
+        window.onload = function() {
+            loadSavedState();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
